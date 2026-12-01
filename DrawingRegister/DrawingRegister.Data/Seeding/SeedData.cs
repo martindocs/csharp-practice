@@ -104,10 +104,43 @@ namespace DrawingRegister.Data.Seeding
                     ReleaseDate = status == Status.Released ? new DateTime(2020, 10, 25).AddDays(rand.Next(100)) : null,
                     Project = projects[rand.Next(projects.Count)],                   
                     Tags = shuffletags.Take(rand.Next(1, shuffletags.Count)).ToList(),
+                });                
+            }
+
+            var drawingRand = new Random();
+            var drawingsDescription = new List<string> { "Hole moved", "Material changed", "dimensions updated", "extend front face", "update operation process" };
+
+            // Add Revisions to the drawings
+            foreach (var drawing in drawings)
+            {
+                var baseDate = drawing.ReleaseDate ?? DateTime.Today; // for "Draft" drawings set the Revision Date to today date
+
+                // Every drawing has at least one revision
+                drawing.Revisions.Add(new Revision
+                {
+                    RevisionLetter = "A",
+                    Description = "Initial release.",
+                    RevisionDate = baseDate 
                 });
 
-                
+                if (drawing.ReleaseDate is not null)
+                {
+                    int days = 30;
+                    foreach (var rev in new List<string> { "B", "C" })
+                    {
+                        // AddRange only on List and not on the ICollection
+                        drawing.Revisions.Add(new Revision
+                        {
+                            RevisionLetter = rev,
+                            Description = drawingsDescription[drawingRand.Next(drawingsDescription.Count)], // rand.Next(list.Count) → returns an integer
+                            RevisionDate = baseDate.AddDays(days)
+                        });
+                        days += 30;
+                    }
+                }
+               
             }
+
 
             appDbContext.Drawings.AddRange(drawings);
 

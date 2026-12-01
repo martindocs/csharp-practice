@@ -1,5 +1,9 @@
 ## 2026-11-25
 - Revision
+- note: to drop database, in in Package Manager Console (Default project Data, startup project Web):
+* Drop-Database (it asks for confirmation)
+* Update-Database (recreates the tables from your migrations, empty)
+* Run the app. Your SeedData should fill in the drawings and, now, the revisions.
 
 ## 2026-11-23
 - Regex
