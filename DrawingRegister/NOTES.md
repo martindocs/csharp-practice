@@ -1,3 +1,7 @@
+## 2026-12-01
+- Detail Page
+- Added Drawing Description to Drawing entity
+
 ## 2026-11-25
 - Revision
 - note: to drop database, in in Package Manager Console (Default project Data, startup project Web):

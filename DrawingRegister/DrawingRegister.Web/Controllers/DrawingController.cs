@@ -1,6 +1,7 @@
 ﻿using DrawingRegister.Data.Context;
 using DrawingRegister.Data.Entities;
 using DrawingRegister.Web.Models.Drawing.Add;
+using DrawingRegister.Web.Models.Drawing.Details;
 using DrawingRegister.Web.Models.Drawing.Edit;
 using DrawingRegister.Web.Models.Drawing.Index;
 using Microsoft.AspNetCore.Mvc;
@@ -439,6 +440,41 @@ namespace DrawingRegister.Web.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-       
+        [HttpGet]
+        public async Task<IActionResult> DetailDrawing(int id)
+        {
+            // Filtering first matters, or you load all 150 drawings
+            var viewModel = await _context.Drawings
+                .Where(drw => drw.Id == id)
+                .Select(drw => new DetailsDrawingViewModel
+                {
+                    Id = drw.Id,
+                    DrawingDescription = drw.DrawingDescription,
+                    DocumentNumber = drw.DocumentNumber,
+                    DrawingName = drw.Name,
+                    DrawingPath = drw.Path,
+                    DrawingType = drw.DrawingType,
+                    DrawingStatus = drw.DrawingStatus,
+                    ReleaseDate = drw.ReleaseDate,
+                    ProjectName = drw.Project.Name,
+                    Revisions = drw.Revisions
+                    .OrderByDescending(x => x.RevisionLetter)
+                    .Select(rev => new RevisionRowViewModel
+                    {
+                        RevisionLetter = rev.RevisionLetter,
+                        Description = rev.Description,
+                        RevisionDate = rev.RevisionDate
+                    }).ToList(),
+                    Tags = drw.Tags.Select(tag => new TagRowViewModel
+                    {
+                        Name = tag.Name, 
+                    }).ToList()
+                }).FirstOrDefaultAsync(drw => drw.Id == id);
+                
+          
+            if(viewModel == null) return NotFound();
+
+            return View(viewModel);
+        }
     }
 }

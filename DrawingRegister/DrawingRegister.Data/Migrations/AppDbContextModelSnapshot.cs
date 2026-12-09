@@ -35,6 +35,10 @@ namespace DrawingRegister.Data.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<string>("DrawingDescription")
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
                     b.Property<string>("DrawingStatus")
                         .IsRequired()
                         .HasMaxLength(24)

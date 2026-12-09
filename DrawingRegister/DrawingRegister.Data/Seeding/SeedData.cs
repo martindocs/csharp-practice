@@ -102,6 +102,7 @@ namespace DrawingRegister.Data.Seeding
                     DrawingStatus = status,
                     //  year, month, day
                     ReleaseDate = status == Status.Released ? new DateTime(2020, 10, 25).AddDays(rand.Next(100)) : null,
+                    DrawingDescription = "Drawing description",
                     Project = projects[rand.Next(projects.Count)],                   
                     Tags = shuffletags.Take(rand.Next(1, shuffletags.Count)).ToList(),
                 });                

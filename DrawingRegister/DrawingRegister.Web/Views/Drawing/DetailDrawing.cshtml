@@ -1,0 +1,65 @@
+﻿@model DrawingRegister.Web.Models.Drawing.Details.DetailsDrawingViewModel
+
+
+<div class="card">
+    <div class="card-header">
+         <div class="d-flex justify-content-between">
+            <h5>Drawing: <span>@Model.Id</span> - <span>@Model.DrawingDescription</span></h5>
+            <div><a asp-action="Index" asp-controller="Drawing">[Back to List]</a></div>             
+         </div>
+    </div>
+    <div class="card-body">        
+        <div class="row">
+            <div class="col">
+                <div>Project: @Model.ProjectName</div>
+                <div>Type: @Model.DrawingType</div>
+                <div>Tags: 
+                    @foreach(var tag in Model.Tags)
+                    {
+                        <span>[@tag.Name]</span>
+                    }
+                </div>
+            </div>
+            <div class="col">
+                <div>Status: @Model.DrawingStatus</div>
+                <div>Release date: @string.Format("{0:dd/MM/yyyy}", @Model.ReleaseDate)</div>
+            </div>
+        </div>
+        
+        <div class="row">
+        
+             <table class="table mt-3">
+                <thead>
+                     <tr>
+                        <th scope="col">Rev</th>
+                        <th scope="col">Date</th>
+                        <th scope="col">Description</th>
+                     </tr>
+                </thead>
+                 <tbody>
+                    @foreach(var revision in Model.Revisions)
+                    {
+                        
+                    <tr>
+                        <td>@revision.RevisionLetter</td>
+                            <td>@string.Format("{0:dd/MM/yyyy}", @revision.RevisionDate)</td>
+                        <td>@revision.Description</td>
+                        </tr>
+                    }
+                 </tbody>
+             </table>
+        </div>
+         <div class="card-footer">
+              <div class="card-header">
+                   <h6>Gallery</h6>
+              </div>
+              <div class="row">
+                <div class="col">
+                    <img class="detail-img" src="~/img/150x150_placeholder.png" alt="img" />
+                    <img class="detail-img" src="~/img/150x150_placeholder.png" alt="img" />
+                    <img class="detail-img" src="~/img/150x150_placeholder.png" alt="img" />
+                </div>
+              </div>
+         </div>
+    </div>
+</div>

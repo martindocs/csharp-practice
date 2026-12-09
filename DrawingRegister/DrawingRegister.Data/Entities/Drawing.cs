@@ -21,6 +21,8 @@ namespace DrawingRegister.Data.Entities
         [StringLength(100)]
         public Status DrawingStatus { get; set; }
         public DateTime? ReleaseDate { get; set; }
+        [StringLength(250)]
+        public string? DrawingDescription { get; set; }
         public int ProjectId { get; set; }
         public Project Project { get; set; }
         public ICollection<Revision> Revisions { get; set; } = new List<Revision>(); // init collection so its not null at the start
