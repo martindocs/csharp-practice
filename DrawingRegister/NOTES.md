@@ -1,3 +1,70 @@
+## 2026-12-09
+### Status
+
+Search, filter, sort and paging work over 150 seeded drawings. Validation covers
+basic rules, format, uniqueness (controller check, unique index and DbUpdateException
+catch) and a cross-field rule. The Revision entity has a composite unique index on
+(DrawingId, RevisionLetter), every seeded drawing has revisions, and the read-only
+Details page shows the drawing and its revision history.
+
+### Known limitations
+
+- Create and Edit don't handle revisions yet. A drawing created through the app has
+  no revisions, which breaks the intended rule "every drawing has at least one".
+- Create and Edit don't handle tags or the drawing Description field yet.
+- Revisions can't be added or deleted through the UI.
+
+### Next version
+
+**Revisions (planned design)**
+- Create: first revision fields (letter, date, description) saved with the drawing
+  in one SaveChanges.
+- Edit: revision list, Add modal (own POST action, antiforgery), Delete per row.
+  Modals sit outside the drawing's form.
+- Guard: refuse to delete the last revision.
+- Duplicate letter: controller check for a friendly message, on top of the unique index.
+- Letter dropdown A-Z with used letters filtered out. The server must still check the
+  posted letter is in the allowed list.
+
+**Other**
+- Details: Back link keeps search, filter and page state.
+- Date range filter.
+- Pager window (about 5 links around the current page).
+- Shared IsDuplicateKey method for Create/Edit.
+- Remove mapping duplication between Create and Edit.
+- Project delete (check first, plus catch).
+- Custom ValidationAttribute for the drawing number format.
+- Show the date picker only when Status is Released.
+- Tighten the DbUpdateException catch with the SqlException number check.
+- Clean empty params (?status=&projectId=) in the form submit.
+- Gallery on Details (needs file uploads).
+- Audit fields, soft delete with a global query filter, ILogger.
+
+### What I learned
+
+- Entity attributes shape the database; ViewModel attributes shape the form and messages.
+- Client and server validation read the same attributes. Tell them apart in the
+  Network tab: no POST means client-side.
+- Controller check gives the friendly message; the unique index is the guarantee.
+- A dropdown or HTML5 control is only UI; the server must validate every posted value.
+- Build the query with IQueryable and run it once at the end. Where/Select before
+  FirstOrDefaultAsync keeps the work in the database.
+- A ViewModel holds flat, ready-to-show data, not entities.
+- A composite unique index makes the pair unique, not each column.
+- Add-Migration creates the plan, Update-Database runs it.
+- Parent-child design: required child rows are enforced in code, not by the database.
+
+## 2026-12-01
+- Detail Page
+- Added Drawing Description to Drawing entity
+
+## 2026-11-25
+- Revision
+- note: to drop database, in in Package Manager Console (Default project Data, startup project Web):
+* Drop-Database (it asks for confirmation)
+* Update-Database (recreates the tables from your migrations, empty)
+* Run the app. Your SeedData should fill in the drawings and, now, the revisions.
+
 ## 2026-11-23
 - Regex
 - cross-field rule: IValidatableObject interface and customize Validate method on Add and Edit View Models

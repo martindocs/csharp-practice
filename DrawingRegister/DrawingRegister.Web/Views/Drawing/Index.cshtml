@@ -90,6 +90,9 @@
             <th scope="col" class="narrow-column"></th>
             <th scope="col" class="narrow-column"></th>
             <th scope="col" class="narrow-column"></th>
+            <th scope="col" class="narrow-column"></th>
+            <th scope="col" class="narrow-column"></th>
+            <th scope="col" class="narrow-column"></th>
         </tr>
     </thead>
     <tbody>
@@ -108,6 +111,14 @@
                         asp-controller="Drawing" 
                         asp-route-id="@drw.Id"
                        >Edit</a>
+                </td>
+                <td style="color: #a0a5aa">|</td>
+                <td>
+                    <a  class="detail-drw"
+                        asp-action="DetailDrawing"
+                        asp-controller="Drawing"
+                        asp-route-id="@drw.Id"
+                       >Details</a>
                 </td>
                 <td style="color: #a0a5aa">|</td>
                 <td>

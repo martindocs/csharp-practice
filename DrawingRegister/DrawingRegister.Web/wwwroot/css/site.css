@@ -35,10 +35,32 @@ body {
     margin: 5px 0;
 }
 
-.new-drw a, .delete-drw, .edit-drw {
+.new-drw a, .delete-drw, .edit-drw, .detail-drw {
     text-decoration: none;
 }
 
 .delete-drw:hover{
     cursor: pointer
+}
+
+/* ASSETS */
+.detail-img{
+    width: 150px;
+    height: 150px;
+}
+
+/* CARD */
+.card{
+    height: 700px;
+}
+
+.card-body{
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+}
+
+.card-footer{
+    margin-top: auto;
+   
 }
